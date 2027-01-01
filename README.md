@@ -16,9 +16,9 @@ A tool is a small, described piece of your system: reading a CDS view, releasing
   <img src="docs/images/architecture-light.svg" alt="Direction 1: an AI client calls the HTTP entry point in the SAP system, which passes the call to the MCP server and on to the tools. Direction 2: your ABAP program starts the agent, which asks a language model through a destination and uses the same tools. The tools read and change your data. MCP server, agent and tools are the shared core. HTTP entry point, destination and maintenance depend on your system. Optionally the edge stands between AI client and SAP system, with sign-in, rules and a log.">
 </picture>
 
-The shared core is the same everywhere. Only the edges depend on the release: how a call gets in, how ABAP reaches a model, and how you maintain the settings.
+The shared core is the same everywhere. Only the outer parts depend on the release: how a call gets in, how ABAP reaches a model, and how you maintain the settings.
 
-**Optional: the edge.** [ai-bridge-edge](https://github.com/abap-ai-bridge/ai-bridge-edge) is an MCP server in front of SAP that runs on your own computer or in your network. People sign in with their Google account, and every call still runs in SAP as their own user. It connects several SAP systems, blocks tools, limits by rules who may use which tool, and keeps its own log. It can only take rights away, never grant them. It needs `SAP_BASIS` 7.56 or higher.
+**Optional: the edge.** [ai-bridge-edge](https://github.com/abap-ai-bridge/ai-bridge-edge) is an MCP server in front of SAP that runs on your own computer or in your network. People sign in with their Google account, and every call still runs in SAP as their own user. It connects several SAP systems, blocks tools, limits by rules who may use which tool, and keeps its own log. It can only take rights away, never grant them. It can also turn the entities of your OData services into tools, for reading and writing. These calls do not pass through the bridge in SAP, so the service itself must check the authorizations, and only the edge logs them. They are off until somebody switches them on and names them in a rule. The edge needs `SAP_BASIS` 7.56 or higher.
 
 ## Which edition do you need?
 
@@ -46,6 +46,7 @@ These repositories contain no code. Each describes the complete installation for
 | maintain tools and access in the app | [Guide to the maintenance app](https://github.com/abap-ai-bridge/ai-bridge-fiori/blob/main/docs/maintenance-app.md) |
 | see it with example questions | [Demo scenarios](https://github.com/abap-ai-bridge/ai-bridge-demo/blob/main/docs/scenarios.md) |
 | let people sign in with Google, or connect several systems | [Set up the edge](https://github.com/abap-ai-bridge/ai-bridge-edge#set-up) |
+| use an OData service as a tool | [OData services](https://github.com/abap-ai-bridge/ai-bridge-edge#odata-services) |
 | set how much is logged | [How much is logged](https://github.com/abap-ai-bridge/ai-bridge-base#how-much-is-logged) |
 | check the security | [What a call goes through](https://github.com/abap-ai-bridge/ai-bridge-base#what-a-call-goes-through) |
 
@@ -71,7 +72,7 @@ These repositories contain no code. Each describes the complete installation for
 | Kind and source of a tool with value help | run on ABAP Platform 2023 in the Fiori app. The screens of the SAP GUI report are not tested |
 | How much is logged, per toolset and access point | run on ABAP Platform 2023. Not tested: the screens of the SAP GUI report, and real writing calls with the log switched off. The setting for the edge has no effect yet |
 | Servers built with mcp2 | registration, calls and errors run on ABAP Platform 2023 with the demo server of mcp2. Not tested: writing tools in SAP, a call by an MCP client, mcp2 in another software component |
-| Edge | tested only against a simulated sign-in and a simulated SAP system. **Never run** with a real SAP system, real Google accounts or Claude Code |
+| Edge | tested only against a simulated sign-in and a simulated SAP system. **Never run** with a real SAP system, real OData services, real Google accounts or Claude Code |
 | Installation with the descriptions above | **never run** |
 | Releases from 7.50 to 7.57 | **never run**, syntax checked with [abaplint](https://abaplint.org) |
 | ABAP Cloud | **never run**, syntax checked with abaplint |
@@ -89,7 +90,7 @@ Do you have an older release or a cloud system? Please try it in a sandbox and o
 | [ai-bridge-fiori-onprem](https://github.com/abap-ai-bridge/ai-bridge-fiori-onprem) | lets the app find all service definitions, custom entities and tool classes, also outside ABAP Cloud | from 2023 on, on-premise |
 | [ai-bridge-onprem](https://github.com/abap-ai-bridge/ai-bridge-onprem) | destination and encrypted API key | ABAP asks a model, on-premise |
 | [ai-bridge-legacy](https://github.com/abap-ai-bridge/ai-bridge-legacy) | HTTP entry point and maintenance in SAP GUI | older systems from 7.50 on |
-| [ai-bridge-edge](https://github.com/abap-ai-bridge/ai-bridge-edge) | MCP server in front of SAP, in TypeScript: sign-in, several systems, rules, log | optional, for AI clients |
+| [ai-bridge-edge](https://github.com/abap-ai-bridge/ai-bridge-edge) | MCP server in front of SAP, in TypeScript: sign-in, several systems, rules, log, OData services as tools | optional, for AI clients |
 | [ai-bridge-demo](https://github.com/abap-ai-bridge/ai-bridge-demo) | demos with invented data | presentations and training, not for production |
 | [ai-bridge-user-admin](https://github.com/abap-ai-bridge/ai-bridge-user-admin) | tools for test users and roles | test systems, not for production |
 
