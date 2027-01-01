@@ -18,7 +18,7 @@ A tool is a small, described piece of your system: reading a CDS view, releasing
 
 The shared core is the same everywhere. Only the outer parts depend on the release: how a call gets in, how ABAP reaches a model, and how you maintain the settings.
 
-**Optional: the edge.** [ai-bridge-edge](https://github.com/abap-ai-bridge/ai-bridge-edge) is an MCP server in front of SAP that runs on your own computer or in your network. People sign in with their Google account, and every call still runs in SAP as their own user. It connects several SAP systems, blocks tools, limits by rules who may use which tool, and keeps its own log. It can only take rights away, never grant them. It can also turn the entities of your OData services into tools, for reading and writing. These calls do not pass through the bridge in SAP, so the service itself must check the authorizations, and only the edge logs them. They are off until somebody switches them on and names them in a rule. The edge needs `SAP_BASIS` 7.56 or higher.
+**Optional: the edge.** [ai-bridge-edge](https://github.com/abap-ai-bridge/ai-bridge-edge) is an MCP server in front of SAP that runs on your own computer or in your network. People sign in with Google or Microsoft Entra ID, and every call still runs in SAP as their own user. It connects several SAP systems, blocks tools, limits by rules who may use which tool, and keeps its own log. It can only take rights away, never grant them. It can also turn the entities of your OData services into tools, for reading and writing. These calls do not pass through the bridge in SAP, so the service itself must check the authorizations, and only the edge logs them. They are off until somebody switches them on and names them in a rule. The edge needs `SAP_BASIS` 7.56 or higher.
 
 ## Which edition do you need?
 
@@ -45,7 +45,8 @@ These repositories contain no code. Each describes the complete installation for
 | create tools from an existing service definition | [Create tools from a service definition](https://github.com/abap-ai-bridge/ai-bridge-fiori/blob/main/docs/maintenance-app.md#create-tools-from-a-service-definition) |
 | maintain tools and access in the app | [Guide to the maintenance app](https://github.com/abap-ai-bridge/ai-bridge-fiori/blob/main/docs/maintenance-app.md) |
 | see it with example questions | [Demo scenarios](https://github.com/abap-ai-bridge/ai-bridge-demo/blob/main/docs/scenarios.md) |
-| let people sign in with Google, or connect several systems | [Set up the edge](https://github.com/abap-ai-bridge/ai-bridge-edge#set-up) |
+| let people sign in with Google, or connect several SAP systems | [Set up the edge](https://github.com/abap-ai-bridge/ai-bridge-edge#set-up) |
+| let people sign in with Microsoft Entra ID, not tested yet | [At the edge](https://github.com/abap-ai-bridge/ai-bridge-edge/blob/main/docs/entra-id.md) or [directly at SAP](https://github.com/abap-ai-bridge/ai-bridge-mcp/blob/main/docs/oauth-entra.md) |
 | use an OData service as a tool | [OData services](https://github.com/abap-ai-bridge/ai-bridge-edge#odata-services) |
 | set how much is logged | [How much is logged](https://github.com/abap-ai-bridge/ai-bridge-base#how-much-is-logged) |
 | check the security | [What a call goes through](https://github.com/abap-ai-bridge/ai-bridge-base#what-a-call-goes-through) |
@@ -73,6 +74,7 @@ These repositories contain no code. Each describes the complete installation for
 | How much is logged, per toolset and access point | run on ABAP Platform 2023. Not tested: the screens of the SAP GUI report, and real writing calls with the log switched off. The separate setting for the log of the edge is handed out by SAP with each tool, which ran there without a real HTTP call. That the edge follows it was tested only against a simulated SAP system |
 | Servers built with mcp2 | registration, calls and errors run on ABAP Platform 2023 with the demo server of mcp2. Not tested: writing tools in SAP, a call by an MCP client, mcp2 in another software component |
 | Edge | tested only against a simulated sign-in and a simulated SAP system. **Never run** with a real SAP system, real OData services, real Google accounts or Claude Code |
+| Sign-in with Microsoft Entra ID | **never run** with a real tenant, neither at the edge nor directly at SAP. The guides follow the documentation of Microsoft |
 | Installation with the descriptions above | **never run** |
 | Releases from 7.50 to 7.57 | **never run**, syntax checked with [abaplint](https://abaplint.org) |
 | ABAP Cloud | **never run**, syntax checked with abaplint |
