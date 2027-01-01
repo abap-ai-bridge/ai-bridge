@@ -38,6 +38,7 @@ These repositories contain no code. Each describes the complete installation for
 | connect an AI client | [Connect an MCP client](https://github.com/abap-ai-bridge/ai-bridge-mcp#connect-an-mcp-client) |
 | let ABAP ask a model | [ai-bridge-agent](https://github.com/abap-ai-bridge/ai-bridge-agent), then the [setup of destination and key](https://github.com/abap-ai-bridge/ai-bridge-onprem#setup) |
 | write a tool that changes data | [Writing tools on RAP business objects](https://github.com/abap-ai-bridge/ai-bridge-fiori#writing-tools-on-rap-business-objects) |
+| create tools from an existing service definition | [Create tools from a service definition](https://github.com/abap-ai-bridge/ai-bridge-fiori/blob/main/docs/maintenance-app.md#create-tools-from-a-service-definition) |
 | maintain tools and access in the app | [Guide to the maintenance app](https://github.com/abap-ai-bridge/ai-bridge-fiori/blob/main/docs/maintenance-app.md) |
 | see it with example questions | [Demo scenarios](https://github.com/abap-ai-bridge/ai-bridge-demo/blob/main/docs/scenarios.md) |
 | check the security | [What a call goes through](https://github.com/abap-ai-bridge/ai-bridge-base#what-a-call-goes-through) |
@@ -58,6 +59,7 @@ These repositories contain no code. Each describes the complete installation for
 | ABAP asks a model | runs with Claude. OpenAI is covered by unit tests only |
 | Writing tools | run in the system with sample purchase orders, not yet in a call over HTTP |
 | Fiori maintenance apps | run on ABAP Platform 2023. Importing their transport requests into another system is not tested |
+| Reading tools from a service definition, created in the Fiori app | run on ABAP Platform 2023, also in the browser. Fields with leading zeros are not tested |
 | Installation with the descriptions above | **never run** |
 | Releases from 7.50 to 7.57 | **never run**, syntax checked with [abaplint](https://abaplint.org) |
 | ABAP Cloud | **never run**, syntax checked with abaplint |
