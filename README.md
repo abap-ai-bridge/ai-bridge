@@ -49,6 +49,7 @@ These repositories contain no code. Each describes the complete installation for
 | let people sign in with Microsoft Entra ID, not tested yet | [At the edge](https://github.com/abap-ai-bridge/ai-bridge-edge/blob/main/docs/entra-id.md) or [directly at SAP](https://github.com/abap-ai-bridge/ai-bridge-mcp/blob/main/docs/oauth-entra.md) |
 | use an OData service as a tool | [OData services](https://github.com/abap-ai-bridge/ai-bridge-edge#odata-services) |
 | set how much is logged | [How much is logged](https://github.com/abap-ai-bridge/ai-bridge-base#how-much-is-logged) |
+| hide real values from the model | [Data protection](https://github.com/abap-ai-bridge/ai-bridge-base#data-protection) |
 | check the security | [What a call goes through](https://github.com/abap-ai-bridge/ai-bridge-base#what-a-call-goes-through) |
 
 ## Security in short
@@ -57,7 +58,7 @@ These repositories contain no code. Each describes the complete installation for
 - **Your authorizations decide about the data.** The access control (DCL) of the CDS view filters the rows, a RAP business object checks the user as always. A view without access control shows everything. The Fiori apps do not release a tool on such a view, the reports for older systems can only ask you to check it.
 - **Some code must be checked by a person.** A custom entity has no access control, its query class must check the user. The app releases such a tool only after somebody has confirmed this. Tools from mcp2 and your own ABAP code show what the code returns, so read it first.
 - **Writing must be allowed separately**, per access point and per role. When ABAP asks a model, its tools only read.
-- **Data leaves the system.** What a tool returns goes to the AI client or the model, and so usually to its provider. There is no data filter yet, so use demo data only.
+- **Data leaves the system.** What a tool returns goes to the AI client or the model, and so usually to its provider. For tools that ABAP gives to a model you can [replace real values by placeholders](https://github.com/abap-ai-bridge/ai-bridge-base#data-protection): the model sees `CUSTOMER_K7M2QX`, the person gets an answer with the real value. This is pseudonymization, not anonymization: amounts and dates can still give somebody away, and what a person types goes to the model as it is, unless your program names the values in it. It is off by default, switched on per toolset, and only for reading tools. AI clients do not see the tools of such a toolset. It has not run with a real model yet, so use demo data only.
 
 ## What is tested
 
@@ -72,6 +73,7 @@ These repositories contain no code. Each describes the complete installation for
 | Reading tools on custom entities | run on ABAP Platform 2023 |
 | Kind and source of a tool with value help | run on ABAP Platform 2023 in the Fiori app. The screens of the SAP GUI report are not tested |
 | How much is logged, per toolset and access point | run on ABAP Platform 2023. Not tested: the screens of the SAP GUI report, and real writing calls with the log switched off. The separate setting for the log of the edge is handed out by SAP with each tool, which ran there without a real HTTP call. That the edge follows it was tested only against a simulated SAP system |
+| Placeholders instead of real values | run on ABAP Platform 2023. Not tested: a run with a real model, and the input screens in SAP GUI |
 | Servers built with mcp2 | registration, calls and errors run on ABAP Platform 2023 with the demo server of mcp2. Not tested: writing tools in SAP, a call by an MCP client, mcp2 in another software component |
 | Edge | tested only against a simulated sign-in and a simulated SAP system. **Never run** with a real SAP system, real OData services, real Google accounts or Claude Code |
 | Sign-in with Microsoft Entra ID | **never run** with a real tenant, neither at the edge nor directly at SAP. The guides follow the documentation of Microsoft |
@@ -98,7 +100,7 @@ Do you have an older release or a cloud system? Please try it in a sandbox and o
 
 The first prototype, [ai-bridge-pilot](https://github.com/abap-ai-bridge/ai-bridge-pilot), is replaced by base and mcp. Do not install it.
 
-**Next:** complete the maintenance app (texts per language, audit). **Later:** a model connection for ABAP Cloud, confirmation of writing tools, a data filter.
+**Next:** complete the maintenance app (texts per language, audit). **Later:** a model connection for ABAP Cloud, confirmation of writing tools, placeholders for AI clients.
 
 ## License
 
