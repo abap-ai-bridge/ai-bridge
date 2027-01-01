@@ -1,3 +1,87 @@
 # ABAP AI Bridge
 
-Overview and entry point of the ABAP AI Bridge: what it does, how the parts fit together and which repository to install. The content follows.
+Connects an SAP system with AI, in both directions and in ABAP, without a server in between:
+
+1. **An AI client uses your SAP system.** Somebody asks Claude Code "Which orders does customer 17 have?". The client calls a tool in the SAP system through [MCP](https://modelcontextprotocol.io) and gets only the orders that this user may see.
+2. **ABAP uses a language model.** Your program asks a question, and the model uses the same tools to answer it.
+
+A tool is a small, described piece of your system: reading a CDS view, releasing a purchase order, or your own ABAP code. You decide which tools exist and who may use them. Every call runs with the authorizations of the user and is written to an audit table.
+
+**Status, January 2027:** in development, not for production. So far everything has run on one kind of system only, the ABAP Cloud Developer Trial 2023 (ABAP Platform 2023, `SAP_BASIS` 7.58). See [What is tested](#what-is-tested).
+
+## How it fits together
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/architecture-dark.svg">
+  <img src="docs/images/architecture-light.svg" alt="Direction 1: an AI client calls the HTTP entry point in the SAP system, which passes the call to the MCP server and on to the tools. Direction 2: your ABAP program starts the agent, which asks a language model through a destination and uses the same tools. The tools read and change your data. MCP server, agent and tools are the shared core. HTTP entry point, destination and maintenance depend on your system.">
+</picture>
+
+The shared core is the same everywhere. Only the edges depend on the release: how a call gets in, how ABAP reaches a model, and how you maintain the settings.
+
+## Which edition do you need?
+
+| | S/4HANA from 2023 on | Older systems from 7.50 on | Only ABAP Cloud (BTP, Public Cloud, or your own rule) |
+| --- | --- | --- | --- |
+| **Start here** | **[ai-bridge-s4-install](https://github.com/abap-ai-bridge/ai-bridge-s4-install)** | **[ai-bridge-legacy-install](https://github.com/abap-ai-bridge/ai-bridge-legacy-install)** | **[ai-bridge-cloud-install](https://github.com/abap-ai-bridge/ai-bridge-cloud-install)** |
+| AI client calls tools | yes | yes | yes |
+| ABAP asks a model | yes | yes | not yet |
+| Maintenance | Fiori apps | reports in SAP GUI | Fiori apps |
+| Has it run there? | on the trial 2023, not on an S/4HANA system | never | never |
+
+These repositories contain no code. Each describes the complete installation for one kind of system. To try the bridge with sample data, add [ai-bridge-demo-install](https://github.com/abap-ai-bridge/ai-bridge-demo-install) afterwards, in a sandbox or training system from 2023 on.
+
+## Where to go next
+
+| You want to | Read |
+| --- | --- |
+| build your first tool | [Your first own tool in under one hour](https://github.com/abap-ai-bridge/ai-bridge-mcp/blob/main/docs/first-tool.md) |
+| connect an AI client | [Connect an MCP client](https://github.com/abap-ai-bridge/ai-bridge-mcp#connect-an-mcp-client) |
+| let ABAP ask a model | [ai-bridge-agent](https://github.com/abap-ai-bridge/ai-bridge-agent), then the [setup of destination and key](https://github.com/abap-ai-bridge/ai-bridge-onprem#setup) |
+| write a tool that changes data | [Writing tools on RAP business objects](https://github.com/abap-ai-bridge/ai-bridge-fiori#writing-tools-on-rap-business-objects) |
+| maintain tools and access in the app | [Guide to the maintenance app](https://github.com/abap-ai-bridge/ai-bridge-fiori/blob/main/docs/maintenance-app.md) |
+| see it with example questions | [Demo scenarios](https://github.com/abap-ai-bridge/ai-bridge-demo/blob/main/docs/scenarios.md) |
+| check the security | [What a call goes through](https://github.com/abap-ai-bridge/ai-bridge-base#what-a-call-goes-through) |
+
+## Security in short
+
+- **Nothing is open by default.** A tool must be released, assigned to an access point and allowed for the user by a role. A lock closes it at once.
+- **Your authorizations decide about the data.** The access control (DCL) of the CDS view filters the rows, a RAP business object checks the user as always. A view without access control shows everything. The Fiori apps do not release a tool on such a view, the reports for older systems can only ask you to check it.
+- **Writing must be allowed separately**, per access point and per role. When ABAP asks a model, its tools only read.
+- **Data leaves the system.** What a tool returns goes to the AI client or the model, and so usually to its provider. There is no data filter yet, so use demo data only.
+
+## What is tested
+
+| Checked | Result |
+| --- | --- |
+| Tools, authorizations and audit on ABAP Platform 2023 | run. Three users with different roles each saw only their own tools and data |
+| Calls from Claude Code | run through a small local script. A direct HTTPS connection of a client is not tested, and signing in with OAuth from the client is still missing |
+| ABAP asks a model | runs with Claude. OpenAI is covered by unit tests only |
+| Writing tools | run in the system with sample purchase orders, not yet in a call over HTTP |
+| Fiori maintenance apps | run on ABAP Platform 2023. Importing their transport requests into another system is not tested |
+| Installation with the descriptions above | **never run** |
+| Releases from 7.50 to 7.57 | **never run**, syntax checked with [abaplint](https://abaplint.org) |
+| ABAP Cloud | **never run**, syntax checked with abaplint |
+
+Do you have an older release or a cloud system? Please try it in a sandbox and open an issue here with the release and the result.
+
+## All repositories
+
+| Repository | Content | Needed for |
+| --- | --- | --- |
+| [ai-bridge-base](https://github.com/abap-ai-bridge/ai-bridge-base) | tools, authorization, audit | everything |
+| [ai-bridge-mcp](https://github.com/abap-ai-bridge/ai-bridge-mcp) | MCP protocol and server | AI client calls tools |
+| [ai-bridge-agent](https://github.com/abap-ai-bridge/ai-bridge-agent) | the loop between model and tools | ABAP asks a model |
+| [ai-bridge-fiori](https://github.com/abap-ai-bridge/ai-bridge-fiori) | HTTP entry point, maintenance apps, writing tools on RAP objects | from 2023 on, and ABAP Cloud |
+| [ai-bridge-fiori-onprem](https://github.com/abap-ai-bridge/ai-bridge-fiori-onprem) | lets the app find all service definitions, also those of SAP, to create tools from them | from 2023 on, on-premise |
+| [ai-bridge-onprem](https://github.com/abap-ai-bridge/ai-bridge-onprem) | destination and encrypted API key | ABAP asks a model, on-premise |
+| [ai-bridge-legacy](https://github.com/abap-ai-bridge/ai-bridge-legacy) | HTTP entry point and maintenance in SAP GUI | older systems from 7.50 on |
+| [ai-bridge-demo](https://github.com/abap-ai-bridge/ai-bridge-demo) | demos with invented data | presentations and training, not for production |
+| [ai-bridge-user-admin](https://github.com/abap-ai-bridge/ai-bridge-user-admin) | tools for test users and roles | test systems, not for production |
+
+The first prototype, [ai-bridge-pilot](https://github.com/abap-ai-bridge/ai-bridge-pilot), is replaced by base and mcp. Do not install it.
+
+**Next:** complete the maintenance app (texts per language, audit). **Later:** a model connection for ABAP Cloud, confirmation of writing tools, a data filter.
+
+## License
+
+Apache License 2.0

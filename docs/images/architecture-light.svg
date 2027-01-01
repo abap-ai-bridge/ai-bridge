@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 652" width="920" height="652" role="img" aria-label="Architecture of the ABAP AI Bridge">
+  <!-- architecture-light.svg and architecture-dark.svg differ only in the colors in this style block. Change both. -->
+  <style>
+    .t,.s,.r{text-anchor:middle} text{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:15px;fill:#1f2328}
+    .t,.h{font-size:17px;font-weight:600} .s{fill:#59636e} .r{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:14px}
+    .sys{fill:#f6f8fa;stroke:#d1d9e0} .core{fill:#ddf4ff;stroke:#0969da;stroke-width:1.5}
+    .ed{fill:#fff8c5;stroke:#9a6700;stroke-width:1.5;stroke-dasharray:6 4} .own{fill:#ffffff;stroke:#818b98}
+    .l{fill:none;stroke:#59636e;stroke-width:1.75} .a{fill:#59636e}
+  </style>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="a" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="sys" x="16" y="136" width="888" height="500" rx="12"/>
+  <text class="h" x="668" y="166">Your SAP system</text>
+  <rect class="own" x="40" y="16" width="280" height="64" rx="8"/>
+  <text class="t" x="180" y="43">AI client</text>
+  <text class="s" x="180" y="63">for example Claude Code</text>
+  <rect class="own" x="356" y="16" width="280" height="64" rx="8"/>
+  <text class="t" x="496" y="43">Language model</text>
+  <text class="s" x="496" y="63">for example Claude</text>
+  <rect class="ed" x="40" y="184" width="280" height="84" rx="8"/>
+  <text class="t" x="180" y="211">HTTP entry point</text>
+  <text class="r" x="180" y="231">ai-bridge-fiori</text>
+  <text class="r" x="180" y="251">or ai-bridge-legacy</text>
+  <rect class="ed" x="356" y="184" width="280" height="84" rx="8"/>
+  <text class="t" x="496" y="211">Destination and API key</text>
+  <text class="r" x="496" y="231">ai-bridge-onprem</text>
+  <text class="s" x="496" y="251">not for ABAP Cloud yet</text>
+  <rect class="core" x="40" y="304" width="280" height="76" rx="8"/>
+  <text class="t" x="180" y="337">MCP server</text>
+  <text class="r" x="180" y="357">ai-bridge-mcp</text>
+  <rect class="core" x="356" y="304" width="280" height="76" rx="8"/>
+  <text class="t" x="496" y="337">Agent</text>
+  <text class="r" x="496" y="357">ai-bridge-agent</text>
+  <rect class="core" x="40" y="416" width="596" height="84" rx="8"/>
+  <text class="t" x="338" y="443">Tools</text>
+  <text class="r" x="338" y="463">ai-bridge-base</text>
+  <text class="s" x="338" y="483">every call: authorization, limit, audit</text>
+  <rect class="own" x="40" y="536" width="596" height="76" rx="8"/>
+  <text class="t" x="338" y="569">Your data and your logic</text>
+  <text class="s" x="338" y="589">CDS views with access control, RAP business objects, own ABAP code</text>
+  <rect class="own" x="668" y="304" width="212" height="76" rx="8"/>
+  <text class="t" x="774" y="347">Your ABAP program</text>
+  <rect class="ed" x="668" y="416" width="212" height="84" rx="8"/>
+  <text class="t" x="774" y="443">Maintenance</text>
+  <text class="r" x="774" y="463">ai-bridge-fiori</text>
+  <text class="r" x="774" y="483">or ai-bridge-legacy</text>
+  <path class="l" d="M180 80 L180 182" marker-end="url(#a)"/>
+  <path class="l" d="M180 268 L180 302" marker-end="url(#a)"/>
+  <path class="l" d="M180 380 L180 414" marker-end="url(#a)"/>
+  <path class="l" d="M668 342 L638 342" marker-end="url(#a)"/>
+  <path class="l" d="M496 304 L496 270" marker-end="url(#a)"/>
+  <path class="l" d="M496 184 L496 82" marker-end="url(#a)"/>
+  <path class="l" d="M496 380 L496 414" marker-end="url(#a)"/>
+  <path class="l" d="M338 500 L338 534" marker-end="url(#a)"/>
+  <path class="l" d="M668 458 L638 458" marker-end="url(#a)"/>
+  <text class="n" x="192" y="116">1  calls tools (MCP)</text>
+  <text class="n" x="508" y="116">2  asks a model</text>
+  <rect class="core" x="668" y="20" width="18" height="16" rx="3"/>
+  <text class="n" x="696" y="33">shared core, always the same</text>
+  <rect class="ed" x="668" y="46" width="18" height="16" rx="3"/>
+  <text class="n" x="696" y="59">depends on your system</text>
+  <rect class="own" x="668" y="72" width="18" height="16" rx="3"/>
+  <text class="n" x="696" y="85">yours or external</text>
+</svg>
