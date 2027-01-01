@@ -70,7 +70,7 @@ These repositories contain no code. Each describes the complete installation for
 | Reading tools from a service definition, created in the Fiori app | run on ABAP Platform 2023, also in the browser. Fields with leading zeros are not tested |
 | Reading tools on custom entities | run on ABAP Platform 2023 |
 | Kind and source of a tool with value help | run on ABAP Platform 2023 in the Fiori app. The screens of the SAP GUI report are not tested |
-| How much is logged, per toolset and access point | run on ABAP Platform 2023. Not tested: the screens of the SAP GUI report, and real writing calls with the log switched off. The setting for the edge has no effect yet |
+| How much is logged, per toolset and access point | run on ABAP Platform 2023. Not tested: the screens of the SAP GUI report, and real writing calls with the log switched off. The separate setting for the log of the edge is handed out by SAP with each tool, which ran there without a real HTTP call. That the edge follows it was tested only against a simulated SAP system |
 | Servers built with mcp2 | registration, calls and errors run on ABAP Platform 2023 with the demo server of mcp2. Not tested: writing tools in SAP, a call by an MCP client, mcp2 in another software component |
 | Edge | tested only against a simulated sign-in and a simulated SAP system. **Never run** with a real SAP system, real OData services, real Google accounts or Claude Code |
 | Installation with the descriptions above | **never run** |
